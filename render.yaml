@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kursi-kumar
+    runtime: static
+    buildCommand: node tests/play.mjs
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

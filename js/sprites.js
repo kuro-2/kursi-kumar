@@ -1,0 +1,73 @@
+// All characters are original. Each function returns an SVG string, so the same art works in the game and on web pages.
+(function (G) {
+  const KK = (G.KK = G.KK || {});
+  const INK = '#1B1440';
+  const C = (KK.C = { ink: INK, paper: '#FFF3D6', gold: '#FFB800', pink: '#F0347F', teal: '#0E9AA7', purple: '#6C3BD1', skin: '#B9774A', white: '#FFFFFF', red: '#D7263D' });
+  const st = `stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+  const legs = (p, col, shoe, y = 62) => {
+    const o = [-7, 0, 7, 0][p % 4], l = p % 4 === 1 ? 3 : 0, r = p % 4 === 3 ? 3 : 0;
+    const leg = (x, d, up) => `<path d="M${x} ${y}L${x + d} ${76 - up}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${x} ${y}L${x + d} ${76 - up}" stroke="${col}" stroke-width="4.6" stroke-linecap="round"/><path d="M${x + d - 3} ${77 - up}h9" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${x + d - 2} ${77 - up}h7" stroke="${shoe}" stroke-width="2.6" stroke-linecap="round"/>`;
+    return leg(25, o, l) + leg(35, -o, r);
+  };
+  const svg = (inner, w = 60, h = 82) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 3}" height="${h * 3}">${inner}</svg>`;
+  const S = (KK.S = {});
+
+  S.kumar = (p = 0) => svg(`${legs(p, '#fff', C.pink)}
+    <path d="M17 38Q30 33 43 38L46 65Q30 69 14 65Z" fill="${C.purple}" ${st}/><path d="M15 61.500Q30 65 45 61.500" stroke="${C.gold}" stroke-width="3" fill="none"/>
+    <path d="M30 37v15" ${st} fill="none"/><path d="M17 39L5 ${p % 2 ? 55 : 50}L13 ${p % 2 ? 60 : 56}L22 47M43 39L56 ${p % 2 ? 50 : 55}L48 ${p % 2 ? 56 : 60}L38 47" fill="${C.purple}" ${st}/>
+    <path d="M19 36Q30 46 41 36L39 33H21Z" fill="${C.teal}" ${st}/><path d="M37 39l4 14l5-2l-4-14z" fill="${C.teal}" ${st}/>
+    <ellipse cx="30" cy="22" rx="12.5" ry="13" fill="${C.skin}" ${st}/>
+    <path d="M19 14C15 7 20 3 25 5C27-1 36-1 37 3C43 1 46 8 41 14C37 11 24 11 19 14Z" fill="${INK}"/><path d="M24 7q5-3 9 0" stroke="${C.purple}" stroke-width="1.800" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(-9 30 20)"><rect x="18" y="16" width="11" height="8" rx="3" fill="${C.pink}" ${st}/><rect x="32" y="16" width="11" height="8" rx="3" fill="${C.pink}" ${st}/><path d="M29 19h3" ${st}/><path d="M21 18l3 3M35 18l3 3" stroke="#fff" stroke-width="1.6"/></g>
+    <path d="M30 28C24 24 17 33 9 27C5 23 9 19 12 22M30 28C36 24 43 33 51 27C55 23 51 19 48 22" stroke="${INK}" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M27 33q3 2 6 0" ${st} fill="none"/>`);
+
+  S.sawaal = (p = 0) => svg(`${legs(p, '#7A6A55', '#3B2A1A')}
+    <path d="M17 38Q30 34 43 38L44 66Q30 69 16 66Z" fill="${C.teal}" ${st}/><path d="M23 37l7 12l7-12z" fill="#fff" ${st}/><path d="M30 40l-7-4v8zM30 40l7-4v8z" fill="${C.pink}" ${st}/>
+    <path d="M17 40L8 54L14 58M43 40L51 50" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M17 40L8 54L14 58M43 40L51 50" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M52 78V42C52 36 58 36 57 30C56 23 46 24 47 31" stroke="${INK}" stroke-width="6.4" stroke-linecap="round" fill="none"/><path d="M52 78V42C52 36 58 36 57 30C56 23 46 24 47 31" stroke="${C.gold}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M18 20C17 4 43 4 42 20C42 32 37 36 30 36C23 36 18 32 18 20Z" fill="#8A5433" ${st}/><path d="M17 24c-5-2-5-9 1-9M43 24c5-2 5-9-1-9" fill="#fff" ${st}/>
+    <circle cx="24.5" cy="21" r="5" fill="#fff" ${st}/><circle cx="35.5" cy="21" r="5" fill="#fff" ${st}/><circle cx="25" cy="21" r="1.8" fill="${INK}"/><circle cx="36" cy="21" r="1.8" fill="${INK}"/>
+    <path d="M19 14l8-2M41 14l-8-2" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M26 30q4 3 8 0" ${st} fill="none"/>`);
+
+  S.paltu = (p = 0, alt = 0) => { const a = alt ? C.gold : C.pink, b = alt ? C.pink : C.gold; return svg(`${legs(p, '#fff', '#3B2A1A')}
+    <path d="M30 34C10 34 8 50 10 64Q20 69 30 68Z" fill="${a}" ${st}/><path d="M30 34C50 34 52 50 50 64Q40 69 30 68Z" fill="${b}" ${st}/>
+    <circle cx="30" cy="26" r="12" fill="#C98A5B" ${st}/><path d="M30 14v24" stroke="${INK}" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+    <circle cx="25" cy="24" r="2.2" fill="${INK}"/><circle cx="35" cy="24" r="2.2" fill="${INK}"/><path d="M23 31q3.5 4 7 0q3.5-4 7 0" ${st} fill="none"/>
+    <path d="M30 14V6" ${st}/><path d="${alt ? 'M44 6H20M26 1L18 6L26 11' : 'M16 6H40M34 1L42 6L34 11'}" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`); };
+
+  S.breaking = (p = 0, mad = 0) => svg(`${legs(p, '#333A5E', '#111')}
+    <path d="M16 42Q30 38 44 42L45 66Q30 69 15 66Z" fill="#333A5E" ${st}/><path d="M25 41l5 9l5-9z" fill="#fff" ${st}/><path d="M30 46l-3 6l3 9l3-9z" fill="${C.red}" ${st}/>
+    <path d="M44 44L52 50L50 40" ${st} fill="none"/><circle cx="50" cy="36" r="5" fill="${C.gold}" ${st}/>
+    <path d="M22 9L16 1M36 9l7-8" ${st}/><rect x="8" y="8" width="44" height="31" rx="7" fill="${C.red}" ${st}/><rect x="12" y="12" width="36" height="23" rx="4" fill="${C.paper}" ${st}/>
+    <path d="M17 15l8 4M43 15l-8 4" ${st}/><circle cx="22" cy="21" r="2.2" fill="${INK}"/><circle cx="38" cy="21" r="2.2" fill="${INK}"/>${mad ? `<ellipse cx="30" cy="28.500" rx="9" ry="5.500" fill="${INK}"/><path d="M25 31q5-3 10 0" stroke="${C.pink}" stroke-width="3" fill="none"/>` : `<path d="M23 29h14" ${st}/>`}`);
+
+  S.babu = (p = 0) => svg(`${legs(p, '#7A6A55', '#3B2A1A')}
+    ${[['#F6D58A', 56], ['#9ED8C6', 46], ['#F3A6BE', 36], ['#F6D58A', 26], ['#CDBBF5', 16]].map(([c, y], i) => `<rect x="${10 + (i % 2) * 3}" y="${y}" width="38" height="11" rx="2" fill="${c}" ${st}/>`).join('')}
+    <path d="M30 14V67M10 42H51" stroke="${C.red}" stroke-width="4"/><path d="M30 42c-9-9-13 2 0 0c9-9 13 2 0 0" fill="none" stroke="${C.red}" stroke-width="3.400"/>
+    <circle cx="22" cy="28" r="6" fill="#fff" ${st}/><circle cx="38" cy="28" r="6" fill="#fff" ${st}/><path d="M28 28h4" ${st}/><path d="M17 27h10M33 27h10" stroke="${INK}" stroke-width="3"/><circle cx="22" cy="30" r="1.700" fill="${INK}"/><circle cx="38" cy="30" r="1.700" fill="${INK}"/><path d="M26 37h8" ${st}/>`);
+
+  S.selfie = (p = 0) => svg(`${legs(p, C.ink, C.pink)}
+    <path d="M18 42Q30 37 42 42L43 66Q30 69 17 66Z" fill="${C.pink}" ${st}/><path d="M24 48l4 3l4-3l4 3M22 57l4 3l4-3l4 3l4-3" stroke="${C.gold}" stroke-width="2.600" fill="none"/>
+    <path d="M19 45L4 34" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><rect x="0" y="18" width="10" height="17" rx="2.500" fill="${INK}"/><rect x="2" y="21" width="6" height="10" fill="#9BE8F2"/>
+    <path d="M31 2L37 15L52 16L41 26L45 41L31 33L18 41L21 26L10 16L25 15Z" fill="${C.gold}" ${st}/><rect x="20" y="18" width="10" height="7" rx="3" fill="${INK}"/><rect x="32" y="18" width="10" height="7" rx="3" fill="${INK}"/><path d="M29 20h4" ${st}/><path d="M25 29q6 5 12 0z" fill="#fff" ${st}/>`);
+
+  S.seth = (p = 0, hurt = 0) => svg(`<g transform="translate(20 20)">${legs(p, '#2B2B3A', C.gold, 84).replace(/76/g, '96').replace(/77/g, '97')}</g>
+    <path d="M22 62Q50 48 78 62L86 104Q50 114 14 104Z" fill="#1F5F4A" ${st}/><path d="M50 58V108" ${st}/><path d="M36 58Q50 72 64 58" fill="none" stroke="${C.gold}" stroke-width="5"/>
+    <path d="M22 66L6 88M78 66L94 88" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M22 66L6 88M78 66L94 88" stroke="#1F5F4A" stroke-width="10" stroke-linecap="round"/><circle cx="6" cy="90" r="6" fill="${C.gold}" ${st}/><circle cx="94" cy="90" r="6" fill="${C.gold}" ${st}/>
+    <path d="M50 8C22 8 14 24 16 38C18 54 34 60 50 60C66 60 82 54 84 38C86 24 78 8 50 8Z" fill="${hurt ? '#FF9A9A' : '#D9743A'}" ${st}/><path d="M20 28Q50 18 80 28" stroke="${C.paper}" stroke-width="3" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <rect x="38" y="11" width="24" height="5" rx="2.500" fill="${INK}"/><path d="M28 30l13 5M72 30l-13 5" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${hurt ? `<path d="M31 37l7 6m0-6l-7 6M62 37l7 6m0-6l-7 6" ${st}/>` : `<circle cx="35" cy="40" r="4" fill="${INK}"/><circle cx="65" cy="40" r="4" fill="${INK}"/>`}
+    <path d="M34 49Q50 ${hurt ? 44 : 58} 66 49Z" fill="#fff" ${st}/><path d="M50 50v4" stroke="${C.gold}" stroke-width="5"/>`, 100, 122);
+
+  S.kursi = () => svg(`<path d="M12 78V50M48 78V50M18 72V56M42 72V56" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M12 78V50M48 78V50" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 46V14C12 4 22 9 30 2C38 9 48 4 48 14V46Z" fill="${C.gold}" ${st}/><path d="M18 44V17Q30 9 42 17V44Z" fill="${C.pink}" ${st}/><circle cx="30" cy="25" r="2" fill="${C.gold}"/><circle cx="24" cy="34" r="2" fill="${C.gold}"/><circle cx="36" cy="34" r="2" fill="${C.gold}"/>
+    <rect x="6" y="44" width="48" height="11" rx="5" fill="${C.pink}" ${st}/><path d="M4 34h9v12M56 34h-9v12" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 34h9v12M56 34h-9v12" stroke="${C.gold}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`);
+
+  S.janata = (i = 0) => { const k = [['#8A5433', C.teal, 'bun'], ['#C98A5B', C.pink, 'dupatta'], ['#6B3F26', C.gold, 'cap'], ['#B9774A', C.purple, 'curl'], ['#D9A273', C.red, 'old']][i % 5];
+    const hair = { bun: `<circle cx="30" cy="7" r="6" fill="${INK}"/><path d="M17 22C16 6 44 6 43 22C36 14 24 14 17 22Z" fill="${INK}"/>`, dupatta: `<path d="M15 40C10 4 50 4 45 40L40 36C46 12 14 12 20 36Z" fill="${C.gold}" ${st}/>`, cap: `<path d="M17 18C18 5 42 5 43 18L52 20H17Z" fill="${C.teal}" ${st}/>`, curl: `<g fill="${INK}"><circle cx="20" cy="13" r="6"/><circle cx="28" cy="9" r="7"/><circle cx="37" cy="10" r="6"/><circle cx="42" cy="16" r="5"/></g>`, old: `<path d="M17 24c-5-2-3-12 3-13M43 24c5-2 3-12-3-13" fill="#fff" ${st}/>` }[k[2]];
+    return svg(`${legs(1, '#fff', '#3B2A1A')}<path d="M17 38Q30 33 43 38L46 66Q30 70 14 66Z" fill="${k[1]}" ${st}/><ellipse cx="30" cy="23" rx="12" ry="13" fill="${k[0]}" ${st}/>${hair}<circle cx="25" cy="23" r="1.900" fill="${INK}"/><circle cx="35" cy="23" r="1.900" fill="${INK}"/><path d="M25 29q5 5 10 0" ${st} fill="none"/>`); };
+
+  // Turns SVG into pictures the canvas can draw
+  const cache = {};
+  KK.img = (name, a = 0, b = 0) => { const k = name + a + '_' + b; if (!cache[k]) { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S[name](a, b)); cache[k] = i; } return cache[k]; };
+  KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let i = 0; i < 5; i++) KK.img('janata', i); };
+})(typeof window !== 'undefined' ? window : globalThis);
