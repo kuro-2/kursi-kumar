@@ -61,7 +61,7 @@ Title, how to play, 4-part story with skip, level select (levels unlock in order
 ## 6. Sound, voice and vibration
 
 - Four original tunes and about 25 effects, all made in code.
-- Every line has a Hinglish caption and an AI voice in `voices/` (42 files, about 600 KB), with its own effect for each character. The protest and police lines have no file yet, so the phone's Hindi voice reads them. If a file cannot load, the phone's own Hindi voice reads the line.
+- Every line has a Hinglish caption and an AI voice in `voices/` (57 files, about 809 KB), with its own effect for each character. If a file cannot load, the phone's own Hindi voice reads the line.
 - Your own recordings replace any line. See `voices/README.md`. Use only voices of people who agreed, and never an imitation or AI copy of a real public figure.
 - Vibration works in most Android browsers. iPhone browsers mostly ignore it.
 - Sound, speech and vibration each have a switch on the pause screen, and choices are remembered.
