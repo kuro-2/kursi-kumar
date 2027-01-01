@@ -6,6 +6,12 @@
 <meta name="claude:search" content="A funny Hinglish side-scrolling platform game about an invented politician who runs, jumps and throws promises to win back his beloved chair. The player eats votes, frees public services from a greedy tycoon and beats him in the last of three levels. Bold Indian poster and truck-art look, with music, sound effects and spoken lines.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFB800">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kursi Kumar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,11 +23,12 @@
     <div class="rays" aria-hidden="true"></div>
     <div class="art" aria-hidden="true"><div id="tKumar"></div><div id="tKursi"></div></div>
     <div class="copy">
-      <h1>Kursi<br>Kumar</h1>
+      <h1>Kursi <br>Kumar</h1>
       <p>Ek neta ki daud, apni kursi ke peeche</p>
       <button class="go" id="bPlay">Khelo</button>
-      <div class="row"><button id="bMap">Level chuno</button><button id="bHow">Kaise khele</button></div>
+      <div class="row"><button id="bMap">Level chuno</button><button id="bHow">Kaise khele</button><button class="turnb">Aada khelo</button></div>
       <small>Saare kirdaar kaalpanik hain. Kisi asli insaan se milna sirf sanyog hai.</small>
+      <small class="tip"><b>Poori screen:</b> Share dabao, phir Add to Home Screen.</small>
     </div>
   </section>
 
@@ -45,6 +52,7 @@
       <li><b>Vaada pheko</b>X dabao. Sachcha vaada 1 vote leta hai. Vote nahi, toh jhootha vaada jaata hai, aur wapas aake tumhe hi lagta hai.</li>
       <li><b>Chanda socho</b>Chhe second ki superpower. Phir thakaan, aur janata ka bharosa kam.</li>
       <li><b>Azaad karo</b>Har level mein 3 cheezein Seth se chhudao. Tabhi raasta khulega.</li>
+      <li><b>Janata ka sawaal</b>Dharna raasta roke toh sahi jawab do. Police ki seeti se bhi raasta khulta hai, par bharosa 25 girta hai.</li>
       <li><b>5 saal hain</b>Har galti pe ek saal gaya. Bharosa zero hua toh khel khatam.</li>
     </ul>
     <div class="row"><button class="go" data-go="title">Samajh gaya</button></div>
@@ -55,6 +63,7 @@
     <div class="stat"><span class="cal">Saal</span><span id="hLives">5</span></div>
     <div class="stat trust"><span>Bharosa</span><div class="bar"><div id="hTrust"></div></div></div>
     <div class="stat"><span>Azaad</span><span id="hFree">0/3</span></div>
+    <div class="stat" id="hSeeti" hidden><span>Seeti</span></div>
     <button id="bPause" aria-label="Rok do"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button>
   </div>
   <div class="cap" data-for="game" id="cap" aria-live="polite"></div>
@@ -65,7 +74,9 @@
 
   <section class="sheet" data-for="pause"><div><h2>Chai break</h2>
     <button class="go" id="bResume">Wapas daudo</button><button id="bRetry">Level phir se</button><button id="bQuit">Bahar chalo</button>
-    <div class="row"><button id="tSound" aria-pressed="true">Awaaz: on</button><button id="tVoice" aria-pressed="true">Bolna: on</button><button id="tBuzz" aria-pressed="true">Vibration: on</button></div></div></section>
+    <div class="row"><button id="tSound" aria-pressed="true">Awaaz: on</button><button id="tVoice" aria-pressed="true">Bolna: on</button><button id="tBuzz" aria-pressed="true">Vibration: on</button><button class="turnb">Aada khelo</button></div></div></section>
+  <section class="sheet ask" data-for="riddle"><div><div class="who"><div id="rArt" aria-hidden="true"></div><div><h2>Naara Didi ka sawaal</h2><p id="rText"></p></div></div>
+    <div class="opts" id="rOpts"></div><button id="bPolice">Police bulao (bharosa -25)</button></div></section>
   <section class="sheet" data-for="over"><div><h2 id="oTitle"></h2><p id="oText"></p><button class="go" id="bAgain">Phir se chunaav lado</button><button data-go="title">Ghar jao</button></div></section>
   <section class="sheet" data-for="clear"><div><h2>Level paar!</h2><p id="cText"></p><button class="go" id="bNextLevel">Agla level</button><button data-go="map">Level chuno</button></div></section>
 

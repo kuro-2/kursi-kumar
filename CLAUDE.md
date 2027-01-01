@@ -8,7 +8,7 @@ Read `docs/PRD.md` (rules and comedy limits), `docs/ARCHITECTURE.md` (how the co
 - `js/engine.js` must stay free of browser code.
 - After any change to levels or rules, run `node tests/play.mjs`. All levels must pass.
 - Every spoken line needs a Hinglish caption (`c`) and Devanagari (`s`).
-- Check both a sideways phone (844 x 390) and an upright one (390 x 844).
+- Check a sideways phone (844 x 390), one with browser bars showing (735 x 262) and an upright one (390 x 844).
 - Ask before adding a server, database or paid service.
 
 First job for a new owner: run the game with `npx serve .`, run the robot, then put it live using the steps in `docs/ARCHITECTURE.md`.

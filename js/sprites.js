@@ -66,8 +66,20 @@
     const hair = { bun: `<circle cx="30" cy="7" r="6" fill="${INK}"/><path d="M17 22C16 6 44 6 43 22C36 14 24 14 17 22Z" fill="${INK}"/>`, dupatta: `<path d="M15 40C10 4 50 4 45 40L40 36C46 12 14 12 20 36Z" fill="${C.gold}" ${st}/>`, cap: `<path d="M17 18C18 5 42 5 43 18L52 20H17Z" fill="${C.teal}" ${st}/>`, curl: `<g fill="${INK}"><circle cx="20" cy="13" r="6"/><circle cx="28" cy="9" r="7"/><circle cx="37" cy="10" r="6"/><circle cx="42" cy="16" r="5"/></g>`, old: `<path d="M17 24c-5-2-3-12 3-13M43 24c5-2 3-12-3-13" fill="#fff" ${st}/>` }[k[2]];
     return svg(`${legs(1, '#fff', '#3B2A1A')}<path d="M17 38Q30 33 43 38L46 66Q30 70 14 66Z" fill="${k[1]}" ${st}/><ellipse cx="30" cy="23" rx="12" ry="13" fill="${k[0]}" ${st}/>${hair}<circle cx="25" cy="23" r="1.900" fill="${INK}"/><circle cx="35" cy="23" r="1.900" fill="${INK}"/><path d="M25 29q5 5 10 0" ${st} fill="none"/>`); };
 
+  // Naara Didi leads the protests. Her megaphone is as big as she is
+  S.didi = (p = 0) => svg(`${legs(p, '#fff', '#3B2A1A')}<path d="M17 38Q30 33 43 38L46 66Q30 70 14 66Z" fill="${C.teal}" ${st}/><path d="M18 38L42 66" stroke="${INK}" stroke-width="8"/><path d="M18 38L42 66" stroke="${C.gold}" stroke-width="4"/>
+    <circle cx="44" cy="11" r="6" fill="${INK}"/><ellipse cx="30" cy="22" rx="12.5" ry="13" fill="#A4673F" ${st}/><path d="M17 23C14 4 46 4 43 23C38 13 25 11 17 23Z" fill="${INK}"/><path d="M18 14Q30 8 42 14" stroke="${C.pink}" stroke-width="4" fill="none"/>
+    <circle cx="34" cy="22" r="2" fill="${INK}"/><circle cx="40" cy="22" r="2" fill="${INK}"/><path d="M31 17l5 1M43 17l-4 1" ${st}/>
+    <path d="M43 27L58 17V45L43 35Z" fill="${C.red}" ${st}/><rect x="36" y="27" width="8" height="8" rx="2" fill="#fff" ${st}/><path d="M24 44L38 50L41 36" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 44L38 50L41 36" stroke="#A4673F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+  // Seeti Hawaldar: brown uniform, and a whistle for a head
+  S.hawaldar = (p = 0) => svg(`${legs(p, '#7A4E22', '#1B1440')}<path d="M16 40Q30 35 44 40L46 66Q30 70 14 66Z" fill="#9A6630" ${st}/><path d="M14 58Q30 62 46 58" stroke="${INK}" stroke-width="5" fill="none"/><rect x="26" y="56" width="8" height="7" fill="${C.gold}" ${st}/><path d="M21 45h7v6h-7z" fill="#7A4E22" ${st}/><circle cx="38" cy="47" r="2.6" fill="${C.gold}" ${st}/>
+    <path d="M42 44L53 38" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M42 44L53 38" stroke="#9A6630" stroke-width="4" stroke-linecap="round"/><path d="M48 50L58 ${p % 2 ? 6 : 12}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M48 50L58 ${p % 2 ? 6 : 12}" stroke="#D9A04A" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M28 14H52V24H42A14 13 0 1 1 28 14Z" fill="#C9CED6" ${st}/><path d="M36 14v6h8" ${st} fill="none"/><path d="M12 15Q26 2 42 13L44 17Q28 12 11 19Z" fill="#7A4E22" ${st}/><circle cx="27" cy="11" r="2.4" fill="${C.gold}"/>
+    <circle cx="23" cy="25" r="2" fill="${INK}"/><circle cx="33" cy="25" r="2" fill="${INK}"/><path d="M19 21l6 1M37 21l-6 1" ${st}/><path d="M20 32q4-4 8 0q4-4 8 0" stroke="${INK}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`);
+
   // Turns SVG into pictures the canvas can draw
   const cache = {};
   KK.img = (name, a = 0, b = 0) => { const k = name + a + '_' + b; if (!cache[k]) { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S[name](a, b)); cache[k] = i; } return cache[k]; };
-  KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let i = 0; i < 5; i++) KK.img('janata', i); };
+  KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let p = 0; p < 4; p++) KK.img('hawaldar', p); KK.img('didi', 1); for (let i = 0; i < 5; i++) KK.img('janata', i); };
 })(typeof window !== 'undefined' ? window : globalThis);

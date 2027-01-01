@@ -30,9 +30,20 @@ Scripts load in that order and share one global object, `KK`.
 
 Keep this split. The engine must never touch the page, so that it stays testable.
 
+## Protests
+
+When Kumar reaches the crowd, the engine sets `W.ask` and the world waits. The page shows the riddle and calls `W.answer(i)` or `W.callPolice()`. Riddles are in `levels.js`.
+
+## Smoothness and screen sizes
+
+- `main.js` draws between the last two rule steps, so movement is even on 60, 90 and 120 Hz screens.
+- `render.js` paints sky, buildings and characters to pixels once and reuses them.
+- CSS uses container queries on `#app`, not media queries, because the game can be turned sideways inside an upright page (`.turn`).
+- The size to test first is 735 x 262: an iPhone sideways with browser bars.
+
 ## Units
 
-A tile is 40 px. The view is always 400 px high and as wide as the screen allows. The ground is at y = 320. Kumar jumps about 3.8 tiles high and 4.4 tiles far, so keep gaps to 3 tiles and steps to 3.
+A tile is 40 px. The view is 400 px high and as wide as the screen allows. On very short screens (under 350 px) it shows 340 px, so everything is bigger. With touch buttons, the camera leaves free room at both ends of a level. The ground is at y = 320. Kumar jumps about 3.8 tiles high and 4.4 tiles far, so keep gaps to 3 tiles and steps to 3.
 
 All tuning numbers are in `KK.TUNE` at the top of `engine.js`.
 
@@ -43,6 +54,7 @@ All tuning numbers are in `KK.TUNE` at the top of `engine.js`.
 | Add a level | A new entry in `levels.js`. The format is explained at the top. Then run the robot |
 | Change a line | `LINES`, `STORY` or `ENDING` in `voices.js`. Write `c` in Hinglish and `s` in Devanagari |
 | Add an opponent | Art in `sprites.js`, size and behaviour in `engine.js`, drawing in `render.js`, lines in `voices.js` |
+| Add a riddle | `KK.RIDDLES` in `levels.js`. Keep the issue invented |
 | Change difficulty | `KK.TUNE` |
 | Use recorded voices | `voices/README.md` |
 

@@ -29,6 +29,8 @@ These keep the satire fair and the game safe to share.
 | File Babu | Opponent | Throws red tape. It slows you for 1.8 s | Same |
 | Selfie Star | Opponent | Flash blinds you for 1.3 s if you are near | Same |
 | Seth Sabkuchh | Final boss | Throws bills, jumps. Faster below 4 health | 5 hits: jump on him or throw true promises |
+| Naara Didi | Protest leader | Blocks the road with the crowd and asks a riddle | Answer correctly |
+| Seeti Hawaldar | Police, brown uniform, whistle for a head | Clears a protest by force, as slapstick in a dust cloud | |
 | Janata | Owners of the chair | React, and appear in the ending | |
 
 ## 4. How it plays
@@ -40,6 +42,8 @@ These keep the satire fair and the game safe to share.
 | True promise | Costs 1 vote. Defeats an opponent or takes 1 from the boss |
 | False promise | Thrown when you have no votes. Free, but −3 trust, and it turns round and comes for you |
 | Chanda bag | 6 s of speed and no damage, then 4 s of tiredness. −12 trust |
+| Protest | One per level, always on invented issues. The crowd blocks the road until Kumar solves a riddle about being answerable, often a resignation. Right: +10 trust and 5 votes. Wrong: −6 trust and another riddle |
+| Police whistle | Collect it, then use it on the riddle screen. The road opens, but −25 trust and no votes. The signs left behind say the question is still alive, so the janata is never the loser |
 | Locks | 3 per level. Touch one to free it: +8 trust, and it becomes the restart point. The exit opens when all 3 are free |
 | Saal | 5 lives, as 5 years in office. A new level starts with at least 3 |
 | Bharosa | Trust from 0 to 100, starts at 50. At 0 the game ends |
@@ -57,7 +61,7 @@ Title, how to play, 4-part story with skip, level select (levels unlock in order
 ## 6. Sound, voice and vibration
 
 - Four original tunes and about 25 effects, all made in code.
-- Every line has a Hinglish caption and an AI voice in `voices/` (42 files, about 600 KB), with its own effect for each character. If a file cannot load, the phone's own Hindi voice reads the line.
+- Every line has a Hinglish caption and an AI voice in `voices/` (42 files, about 600 KB), with its own effect for each character. The protest and police lines have no file yet, so the phone's Hindi voice reads them. If a file cannot load, the phone's own Hindi voice reads the line.
 - Your own recordings replace any line. See `voices/README.md`. Use only voices of people who agreed, and never an imitation or AI copy of a real public figure.
 - Vibration works in most Android browsers. iPhone browsers mostly ignore it.
 - Sound, speech and vibration each have a switch on the pause screen, and choices are remembered.
@@ -72,7 +76,7 @@ Title, how to play, 4-part story with skip, level select (levels unlock in order
 ## 8. Next
 
 - P1: difficulty choice, a second boss, 3 more levels, a score for trust and time
-- P1: install as an app and play offline
+- P1: play offline (installing to the home screen works already)
 - P2: share card with your trust result, daily challenge, level editor
 - P2: online leaderboard. This would be the first feature that needs a server and a database
 

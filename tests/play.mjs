@@ -1,10 +1,11 @@
-// A simple robot plays every level. Run: node tests/play.mjs
+// A simple robot plays every level twice: once answering the protest (first wrong, then right), once calling the police. Run: node tests/play.mjs
 import fs from 'node:fs';
 for (const f of ['levels', 'engine']) (0, eval)(fs.readFileSync(new URL(`../js/${f}.js`, import.meta.url), 'utf8'));
 const KK = globalThis.KK, T = 40; let fail = 0;
-for (let i = 0; i < KK.LEVELS.length; i++) {
+for (const way of ['answer', 'police']) for (let i = 0; i < KK.LEVELS.length; i++) {
   const ev = {}; const W = KK.createWorld(i, { lives: 5 }, (e) => { ev[e] = (ev[e] || 0) + 1; }); let jt = 0;
   while (!W.over && W.t < 300) {
+    if (W.ask) { const q = KK.RIDDLES[W.L.id][W.ask.n]; if (way === 'police') { W.police = 1; W.callPolice(); } else W.answer(ev.wrong ? q.right : (q.right + 1) % 3); continue; }
     const p = W.p, b = W.boss, inp = { l: false, r: true, j: false, t: false }, front = p.x + p.w;
     const ahead = (d) => front + d, floor = (x) => W.solids.some((s) => s.kind === 'ground' && x > s.x && x < s.x + s.w);
     const wall = W.solids.some((s) => s.kind === 'crate' && s.x > front - 4 && s.x < ahead(55));
@@ -21,7 +22,7 @@ for (let i = 0; i < KK.LEVELS.length; i++) {
     if (jt > 0) { inp.j = true; jt -= 1 / 60; } if (p.hold && p.ground) inp.j = false;
     W.step(1 / 60, inp);
   }
-  const ok = W.over === 'clear' || W.over === 'win'; if (!ok) fail++;
-  console.log(`${ok ? 'PASS' : 'FAIL'} ${KK.LEVELS[i].name}: ${W.over} in ${W.t.toFixed(0)}s, deaths ${5 - W.lives}, freed ${W.freed}/3, trust ${W.trust}, at tile ${(W.p.x / T).toFixed(1)}`, JSON.stringify(ev));
+  const ok = (W.over === 'clear' || W.over === 'win') && (way === 'police' ? ev.charged : ev.right && ev.wrong); if (!ok) fail++;
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${KK.LEVELS[i].name} (${way}): ${W.over} in ${W.t.toFixed(0)}s, deaths ${5 - W.lives}, freed ${W.freed}/3, trust ${W.trust}, at tile ${(W.p.x / T).toFixed(1)}`, JSON.stringify(ev));
 }
 process.exit(fail ? 1 : 0);

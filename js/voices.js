@@ -2,7 +2,7 @@
 // To use your own recording, put it in the voices folder and add it to voices/list.json. See voices/README.md.
 (function (G) {
   const KK = (G.KK = G.KK || {});
-  KK.CAST = { kumar: { name: 'Kursi Kumar', pitch: 1.7, rate: 1.12 }, sawaal: { name: 'Sawaal Singh', pitch: 0.7, rate: 0.95 }, seth: { name: 'Seth Sabkuchh', pitch: 0.25, rate: 0.85 }, paltu: { name: 'Paltu Ram', pitch: 1.3, rate: 1.35 }, breaking: { name: 'Breaking Bhaiya', pitch: 1.1, rate: 1.5 }, babu: { name: 'File Babu', pitch: 0.5, rate: 0.7 }, selfie: { name: 'Selfie Star', pitch: 1.5, rate: 1.1 }, janata: { name: 'Janata', pitch: 1, rate: 1 } };
+  KK.CAST = { kumar: { name: 'Kursi Kumar', pitch: 1.7, rate: 1.12 }, sawaal: { name: 'Sawaal Singh', pitch: 0.7, rate: 0.95 }, seth: { name: 'Seth Sabkuchh', pitch: 0.25, rate: 0.85 }, paltu: { name: 'Paltu Ram', pitch: 1.3, rate: 1.35 }, breaking: { name: 'Breaking Bhaiya', pitch: 1.1, rate: 1.5 }, babu: { name: 'File Babu', pitch: 0.5, rate: 0.7 }, selfie: { name: 'Selfie Star', pitch: 1.5, rate: 1.1 }, janata: { name: 'Janata', pitch: 1, rate: 1 }, didi: { name: 'Naara Didi', pitch: 1.35, rate: 1.05 }, hawaldar: { name: 'Seeti Hawaldar', pitch: 0.55, rate: 1.2 } };
   const L = (who, c, s) => ({ who, c, s });
   KK.LINES = {
     start: [L('kumar', 'Kursi jaan, main aa raha hoon!', 'कुर्सी जान, मैं आ रहा हूँ!'), L('kumar', 'Chalo, sirf election tak paidal!', 'चलो, सिर्फ इलेक्शन तक पैदल!')],
@@ -19,6 +19,11 @@
     stuck: [L('babu', 'Teen copy, do gawah!', 'तीन कॉपी, दो गवाह!')],
     locked: [L('sawaal', 'Pehle janata ki cheezein azaad karo!', 'पहले जनता की चीज़ें आज़ाद करो!')],
     gate: [L('janata', 'Teeno azaad! Aage badho!', 'तीनों आज़ाद! आगे बढ़ो!')],
+    whistle: [L('kumar', 'Police ki seeti! Ab sawaal kaun poochhega?', 'पुलिस की सीटी! अब सवाल कौन पूछेगा?')],
+    right: [L('didi', 'Yeh hui na baat! Raasta kholo!', 'ये हुई ना बात! रास्ता खोलो!'), L('didi', 'Sahi jawab! Ab yaad bhi rakhna!', 'सही जवाब! अब याद भी रखना!')],
+    wrong: [L('didi', 'Galat jawab! Dharna jaari rahega!', 'ग़लत जवाब! धरना जारी रहेगा!'), L('didi', 'Yeh bhaashan hai, jawab nahi!', 'ये भाषण है, जवाब नहीं!')],
+    charge: [L('hawaldar', 'Hato hato! Upar se order hai!', 'हटो हटो! ऊपर से ऑर्डर है!'), L('hawaldar', 'Sawaal poochhna mana hai!', 'सवाल पूछना मना है!')],
+    charged: [L('janata', 'Danda chal gaya, sawaal abhi zinda hai!', 'डंडा चल गया, सवाल अभी ज़िंदा है!'), L('didi', 'Hum phir aayenge!', 'हम फिर आएँगे!')],
     boss: [L('seth', 'Dosti apni jagah, toll apni jagah!', 'दोस्ती अपनी जगह, टोल अपनी जगह!')],
     bosshit: [L('seth', 'Mera munafa!', 'मेरा मुनाफ़ा!'), L('seth', 'Iska bhi bill banega!', 'इसका भी बिल बनेगा!')],
     bossdead: [L('seth', 'Main toh bas... ek gullak tha!', 'मैं तो बस... एक गुल्लक था!')],
