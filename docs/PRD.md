@@ -6,6 +6,8 @@
 
 A side-scrolling comedy game in Hinglish. Kursi Kumar, an invented neta, loves only his chair. Schoolteacher Sawaal Singh takes it away until Kumar frees public things from his tycoon friend, Seth Sabkuchh. When Kumar finally reaches the chair, the janata is already there, because it was always theirs.
 
+**Janata Mode** is a second story, told from the other side. Mahaul Mastana, an invented mohalla dhol player, asks the questions nobody else will. The problems are ones people know from the news: prices, leaked exam papers, missing jobs, names cut from the voter list. The city, minister and businessman are invented, and nothing in it is a claim about a real person or case.
+
 **The message:** stand on your own feet, understand what a government does for and to a country, don't trust anyone blindly, and don't treat powerful people as gods.
 
 ## 2. Comedy rules
@@ -31,6 +33,9 @@ These keep the satire fair and the game safe to share.
 | Seth Sabkuchh | Final boss | Throws bills, jumps. Faster below 4 health | 5 hits: jump on him or throw true promises |
 | Naara Didi | Protest leader | Blocks the road with the crowd and asks a riddle | Answer correctly |
 | Seeti Hawaldar | Police, brown uniform, whistle for a head | Clears a protest by force, as slapstick in a dust cloud | |
+| Mahaul Mastana | Hero of Janata Mode | A dhol player who brings people together. Curls, pink gamcha, gold kurta. He must not be moved closer to any real politician | |
+| Mantri Malaidaar | Boss of Janata Mode, a clay pot of cream for a head | Throws notes, jumps. Resigns when beaten | 5 hits: jump on him or ask real questions |
+| Chamcha Chintu | Opponent, a spoon | Hops towards you, praising the minister | Jump on him or hit with a question |
 | Janata | Owners of the chair | React, and appear in the ending | |
 
 ## 4. How it plays
@@ -54,14 +59,26 @@ These keep the satire fair and the game safe to share.
 | 2 Breaking Nagar | City of news towers | Radio, Hospital, Bijli | Breaking Bhaiya, wider gaps |
 | 3 Seth Tower | Everything belongs to Seth & Co. | Bus, Rail, Paani | Final boss |
 
+### Janata Mode
+
+Same controls, other meaning: votes are voices, promises are questions, a question without proof is a rumour (afwaah) that comes back at you, the chanda bag is cutting chai (no trust lost), and the 5 lives are courage (himmat). The police line blocks the road and asks the riddle. The big dhol calls the whole neighbourhood, who walk through peacefully: +8 trust. Nobody is hit.
+
+| Level | Place | Free these | New here |
+|---|---|---|---|
+| 1 Mehengai Gali | Market with shutters down | Gas, Pyaaz, Tel | Chamcha Chintu |
+| 2 Pariksha Nagar | City of coaching centres | Parcha, Library, Naukri | Shouting and wider gaps |
+| 3 Mantri Mahal | The minister's palace | List, Zameen, Khazana | Mantri Malaidaar |
+
+Mahaul refuses the chair at the end and puts it in the middle of the chowk. Dadi tells him she will question him too: no hero is above questions.
+
 ## 5. Screens
 
-Title, how to play, 4-part story with skip, level select (levels unlock in order), game, pause, level done, two game-over messages, 2-part ending, final message with a trust result. Pictures are in `design/`.
+Title, mode choice, how to play, 4-part story with skip (Janata Mode: 5 parts, a scene before levels 2 and 3, and a 5-part ending), level select (levels unlock in order), game, pause, level done, two game-over messages, 2-part ending, final message with a trust result. Pictures are in `design/`.
 
 ## 6. Sound, voice and vibration
 
-- Four original tunes and about 25 effects, all made in code.
-- Every line has a Hinglish caption and an AI voice in `voices/` (57 files, about 809 KB), with its own effect for each character. If a file cannot load, the phone's own Hindi voice reads the line.
+- Six original tunes and about 25 effects, all made in code.
+- Every line has a Hinglish caption and an AI voice in `voices/` (117 files, about 1.8 MB, and each mode loads only its own), with its own effect for each character. If a file cannot load, the phone's own Hindi voice reads the line.
 - Your own recordings replace any line. See `voices/README.md`. Use only voices of people who agreed, and never an imitation or AI copy of a real public figure.
 - Vibration works in most Android browsers. iPhone browsers mostly ignore it.
 - Sound, speech and vibration each have a switch on the pause screen, and choices are remembered.
@@ -82,6 +99,6 @@ Title, how to play, 4-part story with skip, level select (levels unlock in order
 
 ## 9. Before sharing it widely
 
-- [ ] Finish all 3 levels on a real Android phone and a real iPhone
+- [ ] Finish all 6 levels on a real Android phone and a real iPhone
 - [ ] Check sound and voices on both
-- [ ] Ask three people who support different parties to play. All of them should laugh, and none should be sure who Kumar is
+- [ ] Ask three people who support different parties to play. All of them should laugh, and none should be sure who Kumar, Mahaul or the minister is

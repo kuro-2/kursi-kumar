@@ -2,8 +2,8 @@
 (function (G) {
   const KK = (G.KK = G.KK || {});
   const T = 40, GY = 320;
-  const TUNE = (KK.TUNE = { gravity: 2000, jump: 790, run: 225, superRun: 330, slowRun: 140, accel: 1700, big: 12, superTime: 6, tiredTime: 4, lives: 5, trust: 50, throwGap: 0.45, bossHp: 5, right: 10, gift: 5, arenaSafe: 3.5, wrong: -6, police: -25, charge: 2.6 });
-  const SIZE = { paltu: [34, 54], babu: [38, 56], breaking: [40, 60], selfie: [38, 60] };
+  const TUNE = (KK.TUNE = { gravity: 2000, jump: 790, run: 225, superRun: 330, slowRun: 140, accel: 1700, big: 12, superTime: 6, tiredTime: 4, lives: 5, trust: 50, throwGap: 0.45, bossHp: 5, right: 10, gift: 5, arenaSafe: 3.5, wrong: -6, police: -25, charge: 2.6, crowd: 8 });
+  const SIZE = { paltu: [34, 54], babu: [38, 56], breaking: [40, 60], selfie: [38, 60], chamcha: [32, 58] };
   const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
   KK.createWorld = function (index, carry = {}, emit = () => {}) {
@@ -46,7 +46,7 @@
       if (i === KK.RIDDLES[L.id][q.n].right) { q.state = 'solved'; trust(TUNE.right); for (let k = 0; k < TUNE.gift; k++) eatVote(); emit('right'); }
       else { q.n = (q.n + 1) % KK.RIDDLES[L.id].length; P.x = Math.max(0, P.x - 90); P.vx = -160; emit('wrong'); trust(TUNE.wrong); }
     };
-    W.callPolice = function () { const q = W.protest; if (!W.ask || !W.police || W.over) return; W.ask = null; W.police = 0; q.state = 'charge'; q.age = 0; P.inv = Math.max(P.inv, TUNE.charge + 0.5); emit('charge'); trust(TUNE.police); };
+    W.callPolice = function () { const q = W.protest; if (!W.ask || !W.police || W.over) return; W.ask = null; W.police = 0; q.state = 'charge'; q.age = 0; P.inv = Math.max(P.inv, TUNE.charge + 0.5); emit('charge'); trust(L.side ? TUNE.crowd : TUNE.police); }; // in Janata mode this calls the crowd, which costs nothing
     function protest(dt) {
       const q = W.protest; if (!q) return; q.age += dt;
       if (q.state === 'charge' && q.age > TUNE.charge) { q.state = 'gone'; q.age = 0; emit('charged'); }
@@ -75,15 +75,16 @@
       if (inp.t && P.cd <= 0) { P.cd = TUNE.throwGap; const real = W.votes > 0; if (real) W.votes--; else trust(-3); W.shots.push({ t: real ? 'sach' : 'jhooth', x: P.x + P.w / 2 - 10, y: P.y + 12, w: 20, h: 16, vx: P.face * 430, vy: real ? -120 : 0, age: 0 }); emit('throw', real); }
 
       for (const b of W.boxes) b.bump = Math.max(0, b.bump - dt);
-      W.items = W.items.filter((i) => { if (i.pop) { i.pop -= dt; i.y -= 60 * dt; if (i.pop <= 0) { eatVote(); return false; } return true; } if (!hit(P, i)) return true; if (i.t === 'vote') eatVote(); else if (i.t === 'whistle') { W.police = 1; emit('whistle'); } else { P.sup = TUNE.superTime; P.tired = 0; trust(-12); emit('bag'); } return false; });
+      W.items = W.items.filter((i) => { if (i.pop) { i.pop -= dt; i.y -= 60 * dt; if (i.pop <= 0) { eatVote(); return false; } return true; } if (!hit(P, i)) return true; if (i.t === 'vote') eatVote(); else if (i.t === 'whistle') { W.police = 1; emit('whistle'); } else { P.sup = TUNE.superTime; P.tired = 0; if (!L.side) trust(-12); emit('bag'); } return false; });
       for (const k of W.locks) if (!k.open && hit(P, k)) { k.open = true; W.freed++; P.check = k.x; trust(8); emit('free', k.label); if (W.freed === W.locks.length) emit('gate'); }
 
       // opponents
       for (const e of W.enemies) {
         if (e.dead) { e.dead -= dt; if (e.dead <= 0) e.gone = true; continue; }
         const near = Math.abs(e.x - P.x) < 480; if (!near) continue; e.mad = Math.max(0, e.mad - dt);
-        if (e.t === 'paltu' || e.t === 'babu') {
-          const sp = e.t === 'paltu' ? 75 : 38; if (e.t === 'paltu') { e.flip -= dt; if (e.flip <= 0) { e.flip = 1.4 + ((W.t * 7) % 1.6); e.dir *= -1; e.alt ^= 1; emit('palti'); } }
+        if (e.t === 'chamcha') { e.vy += 1700 * dt; e.y += e.vy * dt; if (e.y >= GY - e.h) { e.y = GY - e.h; e.vy = 0; } } // hops as he walks
+        if (e.t === 'paltu' || e.t === 'babu' || e.t === 'chamcha') {
+          const sp = e.t === 'paltu' ? 75 : e.t === 'chamcha' ? 60 : 38; if (e.t === 'paltu') { e.flip -= dt; if (e.flip <= 0) { e.flip = 1.4 + ((W.t * 7) % 1.6); e.dir *= -1; e.alt ^= 1; emit('palti'); } }
           const nx = e.x + e.dir * sp * dt, edge = e.dir > 0 ? nx + e.w : nx, grounded = W.solids.some((s) => s.kind === 'ground' && edge > s.x + 2 && edge < s.x + s.w - 2); const blocked = W.solids.some((s) => s.kind !== 'ground' && hit({ x: nx, y: e.y, w: e.w, h: e.h }, s));
           if (!grounded || blocked) { e.dir *= -1; e.alt ^= 1; } else e.x = nx;
         } else e.dir = P.x < e.x ? -1 : 1;
@@ -92,6 +93,7 @@
           if (e.t === 'breaking') { e.cd = 2.6; e.mad = 0.6; W.shots.push({ t: 'shor', x: e.x + (e.dir < 0 ? -20 : e.w), y: e.y + 20, w: 24, h: 30, vx: e.dir * 170, vy: 0, age: 0 }); emit('shout'); }
           else if (e.t === 'babu') { e.cd = 3.2; W.shots.push({ t: 'tape', x: e.x + 8, y: e.y, w: 22, h: 22, vx: e.dir * (Math.abs(P.x - e.x) > 160 ? 170 : 110), vy: -430, age: 0 }); emit('tape'); }
           else if (e.t === 'selfie') { e.cd = 3.6; e.mad = 0.4; if (Math.abs(e.x - P.x) < 260) { W.flash = 1.3; emit('flash'); } }
+          else if (e.t === 'chamcha') { e.cd = 1.7; e.vy = -470; }
           else e.cd = 9;
         }
         if (hit(P, e)) { if (P.sup > 0) kill(e); else if (P.vy > 0 && prevFoot <= e.y + 22) { kill(e); P.vy = inp.j ? -TUNE.jump * 0.85 : -420; } else hurt(); }

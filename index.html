@@ -32,6 +32,15 @@
     </div>
   </section>
 
+  <section class="screen modes" data-for="modes">
+    <h2>Kiski kahani?</h2>
+    <div class="pick">
+      <button id="mNeta"><span class="face" aria-hidden="true"></span><b>Kursi Mode</b><span>Kursi Kumar apni kursi ke peeche bhaagta hai. Vote khao, vaade pheko.</span></button>
+      <button id="mJanata"><span class="face" aria-hidden="true"></span><b>Janata Mode</b><span>Mahaul Mastana janata ke saath. Mehengai, paper leak, kate hue naam: sabka hisaab.</span></button>
+    </div>
+    <div class="row"><button data-go="title">Wapas</button></div>
+  </section>
+
   <section class="screen story" data-for="story">
     <div class="art" id="sArt" aria-hidden="true"></div>
     <div class="talk"><p id="sText"></p><blockquote><b id="sWho"></b><span id="sLine"></span></blockquote>
@@ -39,9 +48,9 @@
   </section>
 
   <section class="screen map" data-for="map">
-    <h2>Kahan chale, neta ji?</h2>
+    <h2 id="mapTitle">Kahan chale, neta ji?</h2>
     <div class="levels" id="levels"></div>
-    <div class="row"><button data-go="title">Wapas</button></div>
+    <div class="row"><button id="bSwap"></button><button data-go="title">Wapas</button></div>
   </section>
 
   <section class="screen how" data-for="how">
@@ -53,6 +62,7 @@
       <li><b>Chanda socho</b>Chhe second ki superpower. Phir thakaan, aur janata ka bharosa kam.</li>
       <li><b>Azaad karo</b>Har level mein 3 cheezein Seth se chhudao. Tabhi raasta khulega.</li>
       <li><b>Janata ka sawaal</b>Dharna raasta roke toh sahi jawab do. Police ki seeti se bhi raasta khulta hai, par bharosa 25 girta hai.</li>
+      <li><b>Janata Mode</b>Vote ki jagah awaaz, vaade ki jagah sawaal. Bina saboot ka sawaal afwaah hai, tumhe hi lagti hai. Bada dhol bajao, janata aayegi.</li>
       <li><b>5 saal hain</b>Har galti pe ek saal gaya. Bharosa zero hua toh khel khatam.</li>
     </ul>
     <div class="row"><button class="go" data-go="title">Samajh gaya</button></div>
@@ -60,10 +70,10 @@
 
   <div class="hud" data-for="game">
     <div class="stat"><i class="slip"></i><span id="hVotes" aria-label="Vote">0</span></div>
-    <div class="stat"><span class="cal">Saal</span><span id="hLives">5</span></div>
+    <div class="stat"><span class="cal" id="hSaal">Saal</span><span id="hLives">5</span></div>
     <div class="stat trust"><span>Bharosa</span><div class="bar"><div id="hTrust"></div></div></div>
     <div class="stat"><span>Azaad</span><span id="hFree">0/3</span></div>
-    <div class="stat" id="hSeeti" hidden><span>Seeti</span></div>
+    <div class="stat" id="hSeeti" hidden><span id="hPower">Seeti</span></div>
     <button id="bPause" aria-label="Rok do"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button>
   </div>
   <div class="cap" data-for="game" id="cap" aria-live="polite"></div>
@@ -75,16 +85,16 @@
   <section class="sheet" data-for="pause"><div><h2>Chai break</h2>
     <button class="go" id="bResume">Wapas daudo</button><button id="bRetry">Level phir se</button><button id="bQuit">Bahar chalo</button>
     <div class="row"><button id="tSound" aria-pressed="true">Awaaz: on</button><button id="tVoice" aria-pressed="true">Bolna: on</button><button id="tBuzz" aria-pressed="true">Vibration: on</button><button class="turnb">Aada khelo</button></div></div></section>
-  <section class="sheet ask" data-for="riddle"><div><div class="who"><div id="rArt" aria-hidden="true"></div><div><h2>Naara Didi ka sawaal</h2><p id="rText"></p></div></div>
-    <div class="opts" id="rOpts"></div><button id="bPolice">Police bulao (bharosa -25)</button></div></section>
+  <section class="sheet ask" data-for="riddle"><div><div class="who"><div id="rArt" aria-hidden="true"></div><div><h2 id="rTitle"></h2><p id="rText"></p></div></div>
+    <div class="opts" id="rOpts"></div><button id="bPolice"></button></div></section>
   <section class="sheet" data-for="over"><div><h2 id="oTitle"></h2><p id="oText"></p><button class="go" id="bAgain">Phir se chunaav lado</button><button data-go="title">Ghar jao</button></div></section>
   <section class="sheet" data-for="clear"><div><h2>Level paar!</h2><p id="cText"></p><button class="go" id="bNextLevel">Agla level</button><button data-go="map">Level chuno</button></div></section>
 
   <section class="screen end" data-for="end">
     <div class="crowd" id="crowd" aria-hidden="true"></div>
-    <div class="copy"><h2>Yeh duniya hum sabki hai</h2>
-      <p>Apne pairon pe khade raho. Samjho ki sarkar desh ke liye kya karti hai, aur desh ke saath kya karti hai.</p>
-      <p>Kisi pe aankh band karke bharosa mat karo. Bade logon ko bhagwan mat banao. Yeh duniya sirf unki nahi, hum sabki hai.</p>
+    <div class="copy"><h2 id="eTitle">Yeh duniya hum sabki hai</h2>
+      <p id="eOne">Apne pairon pe khade raho. Samjho ki sarkar desh ke liye kya karti hai, aur desh ke saath kya karti hai.</p>
+      <p id="eTwo">Kisi pe aankh band karke bharosa mat karo. Bade logon ko bhagwan mat banao. Yeh duniya sirf unki nahi, hum sabki hai.</p>
       <p class="score" id="eScore"></p>
       <div class="row"><button class="go" id="bEndAgain">Phir se khelo</button><button data-go="title">Ghar jao</button></div></div>
   </section>

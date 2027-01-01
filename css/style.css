@@ -15,7 +15,7 @@ p{margin:0;text-wrap:pretty}
 #app.turn{--st:env(safe-area-inset-right);--sr:env(safe-area-inset-bottom);--sb:env(safe-area-inset-left);--sl:env(safe-area-inset-top);left:100%;transform:rotate(90deg);transform-origin:0 0}
 .turnb,.tip{display:none}#app[data-up] .turnb{display:block}#app[data-tip] .tip{display:block}
 [data-for]{display:none!important}
-#app[data-screen=title] [data-for=title],#app[data-screen=story] [data-for=story],#app[data-screen=map] [data-for=map],#app[data-screen=how] [data-for=how],#app[data-screen=end] [data-for=end]{display:flex!important}
+#app[data-screen=title] [data-for=title],#app[data-screen=modes] [data-for=modes],#app[data-screen=story] [data-for=story],#app[data-screen=map] [data-for=map],#app[data-screen=how] [data-for=how],#app[data-screen=end] [data-for=end]{display:flex!important}
 #app:is([data-screen=game],[data-screen=pause],[data-screen=over],[data-screen=clear],[data-screen=riddle]) [data-for=game]{display:flex!important}
 #app[data-screen=riddle] [data-for=riddle],#app[data-screen=pause] [data-for=pause],#app[data-screen=over] [data-for=over],#app[data-screen=clear] [data-for=clear]{display:flex!important}
 #view{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
@@ -58,6 +58,10 @@ blockquote b{font-size:15px;color:#B3164F}
 .levels b{font:400 19px/1.1 Bungee,sans-serif;padding-top:6px}
 .levels button:disabled{background:#C9C4B8;cursor:not-allowed}.levels button:disabled canvas{filter:grayscale(1)}
 
+.modes{background:var(--purple);flex-direction:column;justify-content:safe center;gap:16px}.modes h2{color:#fff}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px}.pick button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:4px 16px;text-align:left;padding:14px 18px;background:var(--gold);line-height:1.35}.pick button+button{background:#7FD8C8}
+.pick .face{grid-row:1/3;align-self:center}.pick .face svg{display:block;height:min(34cqh,190px);width:auto}.pick b{font:400 clamp(18px,3cqw,26px)/1.1 Bungee,sans-serif;align-self:end}.pick b+span{font-weight:500;font-size:16px}
+#app[data-side] #padT:not(.fake){background:#7FD8C8}#app[data-side] #bPolice,#app[data-side] #hSeeti{background:var(--red,#D7263D)}#app[data-side] .slip{background:var(--pink);border-radius:6px}#app[data-side] .end{background:#0B7C86}
 .how{background:var(--paper);flex-direction:column;gap:16px}
 .how ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px 28px}
 .how li b{display:block;font:400 18px/1.3 Bungee,sans-serif;color:#B3164F}
@@ -94,6 +98,7 @@ blockquote b{font-size:15px;color:#B3164F}
 /* phone held upright: game on top, buttons below */
 @container(orientation:portrait){
   .title{flex-direction:column;gap:20px}.title .art{height:min(33cqh,66cqw)}.title .copy{align-items:center;text-align:center}.title .row{justify-content:center}
+  .pick{grid-template-columns:1fr}.pick .face svg{height:min(21cqh,150px)}
   .story{flex-direction:column}.story .art{flex:1;border-right:0;border-bottom:4px solid var(--ink)}.talk{flex:1.1}
   .map{justify-content:flex-start}.levels{grid-template-columns:1fr}.levels canvas{aspect-ratio:3/1}
   .opts{grid-template-columns:1fr}.opts button{min-height:50px}
@@ -114,7 +119,8 @@ blockquote b{font-size:15px;color:#B3164F}
   .title{gap:3cqw}.title .art{height:min(80cqh,250px)}.title .copy{flex-flow:row wrap;align-items:center;gap:8px 10px;max-width:430px}.title .copy>:is(h1,p,small){width:100%}.title .row{gap:10px}.title p{font-size:17px}
   .story{padding:0}.talk{gap:9px;padding:10px max(18px,var(--sr)) 10px 18px}.talk p{font-size:16px;line-height:1.35}blockquote{font-size:18px;line-height:1.25;padding:8px 12px}
   .map{gap:10px}.levels{gap:12px}.levels button{gap:3px;padding-bottom:8px;font-size:14px}.levels b{font-size:16px;padding-top:4px}.levels canvas{aspect-ratio:auto;height:min(43cqh,130px);object-fit:cover}
-  .map,.how{justify-content:flex-start!important}.map>.row,.how>.row{position:absolute;top:max(8px,var(--st));right:max(20px,var(--sr))}.map h2,.how h2{min-height:40px;display:flex;align-items:center}
+  .modes{gap:10px}.pick{gap:12px}.pick button{padding:8px 12px;gap:2px 10px}.pick .face svg{height:min(46cqh,120px)}.pick b+span{font-size:14px;line-height:1.3}.map>.row button{min-height:40px;font-size:14px}
+  .map,.how,.modes{justify-content:flex-start!important}.map>.row,.how>.row,.modes>.row{position:absolute;top:max(8px,var(--st));right:max(20px,var(--sr))}.map h2,.how h2,.modes h2{min-height:40px;display:flex;align-items:center}
   .how{gap:12px}.how>.row .go{min-height:42px;font-size:16px}.how ul{grid-template-columns:repeat(3,1fr);gap:6px 18px}.how li{font-size:14px;line-height:1.3}.how li b{font-size:14px}
   .stat{height:32px;padding:0 8px;border-width:2.5px}.bar{width:60px}.cap{top:calc(40px + max(8px,var(--st)));font-size:15px;padding:3px 12px}
   .pads{bottom:max(8px,var(--sb))}.pads button{width:68px;height:68px;font-size:12px;opacity:.78}.pads .jump{width:80px;height:80px;font-size:14px}

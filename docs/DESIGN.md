@@ -17,7 +17,7 @@
 
 **Shapes:** 3 px outlines and a solid 4 px edge below buttons. No blur. Buttons press down 3 px. Touch buttons are 74 to 96 px.
 
-**Characters:** big head, small body, one joke each. Kumar has the moustache. Breaking Bhaiya has a TV for a head, Selfie Star a star, File Babu a pile of files, Seth a gullak. Heads that are objects keep everyone clearly invented. Kumar must stay purple, lanky and ridiculous. Do not move him closer to any real politician.
+**Characters:** big head, small body, one joke each. Kumar has the moustache. Breaking Bhaiya has a TV for a head, Selfie Star a star, File Babu a pile of files, Seth a gullak. Heads that are objects keep everyone clearly invented. Kumar must stay purple, lanky and ridiculous. Do not move him closer to any real politician. The same goes for Mahaul Mastana (dhol, curls, pink gamcha, gold kurta) and Mantri Malaidaar (clay pot of malai).
 
 **Each level has its own sky:** marigold and pink for the village, violet and pink for the news city, deep teal for the tower.
 

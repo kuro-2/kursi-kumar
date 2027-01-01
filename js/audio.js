@@ -24,7 +24,9 @@
     { bpm: 126, root: 220, lead: '0 . 4 5 7 . 5 4 7 . 8 7 5 4 5 . 0 . 4 5 7 . 11 12 8 . 7 5 4 . . .', bass: '0 0 5 0', type: 'sawtooth' },
     { bpm: 138, root: 196, lead: '12 12 . 12 10 . 12 . 7 . 10 . 12 . . . 12 12 . 15 13 . 12 . 10 . 8 . 7 . . .', bass: '0 0 -2 0', type: 'square' },
     { bpm: 118, root: 165, lead: '0 . 1 . 4 . 5 4 1 . 0 . . . -1 0 4 . 5 . 7 . 8 7 5 . 4 . 1 . 0 .', bass: '0 1 0 -4', type: 'sawtooth' },
-    { bpm: 156, root: 165, lead: '0 0 1 0 4 4 5 4 7 7 8 7 5 4 1 0 12 . 11 . 8 . 7 . 8 7 5 4 5 4 1 0', bass: '0 0 1 1', type: 'square' } ].map((s) => ({ ...s, lead: s.lead.split(' '), bass: s.bass.split(' ').map(Number) }));
+    { bpm: 156, root: 165, lead: '0 0 1 0 4 4 5 4 7 7 8 7 5 4 1 0 12 . 11 . 8 . 7 . 8 7 5 4 5 4 1 0', bass: '0 0 1 1', type: 'square' },
+    { bpm: 132, root: 196, lead: '0 . 4 7 . 7 9 7 4 . 2 . 4 . . . 7 . 9 12 . 12 9 7 9 . 7 4 2 . 0 .', bass: '0 0 5 7', type: 'sawtooth' },
+    { bpm: 144, root: 220, lead: '0 3 . 5 7 . 7 . 10 . 7 5 3 . 5 . 0 3 . 5 7 . 12 . 10 . 7 5 3 2 0 .', bass: '0 -2 -4 -2', type: 'square' } ].map((s) => ({ ...s, lead: s.lead.split(' '), bass: s.bass.split(' ').map(Number) }));
   const semi = (r, n) => r * Math.pow(2, n / 12);
   const tick = () => { if (!ac || !song) return; const d = 60 / song.bpm / 4; if (next < ac.currentTime - 0.3) next = ac.currentTime; while (next < ac.currentTime + 0.14) { const i = step % 32, n = song.lead[i], t = next + 0.01;
       if (n !== '.') { const f = semi(song.root * 2, +n); tone(f * 0.97, f, d * 1.8, song.type, 0.14, t, musicBus); tone(f * 2, f * 2, d, 'triangle', 0.05, t, musicBus); }

@@ -34,6 +34,10 @@ Keep this split. The engine must never touch the page, so that it stays testable
 
 When Kumar reaches the crowd, the engine sets `W.ask` and the world waits. The page shows the riddle and calls `W.answer(i)` or `W.callPolice()`. Riddles are in `levels.js`.
 
+## Two modes
+
+Levels with `side: 'janata'` belong to Janata Mode. They must stay after the Kursi levels in `KK.LEVELS`, three of each. The engine only changes what the crowd power and the chai cost. `main.js` keeps the words that differ in `WORDS`, and uses the line group `m_x` in place of `x` when there is one. Stories are `MSTORY`, `MID` (by level index) and `MENDING` in `voices.js`.
+
 ## Smoothness and screen sizes
 
 - `main.js` draws between the last two rule steps, so movement is even on 60, 90 and 120 Hz screens.
@@ -54,11 +58,11 @@ All tuning numbers are in `KK.TUNE` at the top of `engine.js`.
 | Add a level | A new entry in `levels.js`. The format is explained at the top. Then run the robot |
 | Change a line | `LINES`, `STORY` or `ENDING` in `voices.js`. Write `c` in Hinglish and `s` in Devanagari |
 | Add an opponent | Art in `sprites.js`, size and behaviour in `engine.js`, drawing in `render.js`, lines in `voices.js` |
-| Add a riddle | `KK.RIDDLES` in `levels.js`. Keep the issue invented |
+| Add a riddle | `KK.RIDDLES` in `levels.js`. Everyday problems are fine, real people, parties and cases are not |
 | Change difficulty | `KK.TUNE` |
 | Use recorded voices | `voices/README.md` |
 
-Only the last level should have a `boss`. A boss level has no exit: beating the boss makes the chair appear, and touching it starts the ending.
+Only the last level of a mode should have a `boss`. A boss level has no exit: beating the boss makes the chair appear, and touching it starts the ending.
 
 ## Running it
 
@@ -79,7 +83,7 @@ There is nothing to fill in: no keys, no secrets, no database.
 
 ## Saved data
 
-`localStorage` holds `kk-level` (levels unlocked) and the three switches. Nothing leaves the phone. The fonts are in `fonts/`, so the game uses no outside service at all.
+`localStorage` holds `kk-level` and `kk-jlevel` (levels unlocked in each mode), `kk-mode` (last mode played), `kk-sideways` and the three switches. Nothing leaves the phone. The fonts are in `fonts/`, so the game uses no outside service at all.
 
 ## If you add a leaderboard
 

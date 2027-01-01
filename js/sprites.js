@@ -78,9 +78,33 @@
     <path d="M28 14H52V24H42A14 13 0 1 1 28 14Z" fill="#C9CED6" ${st}/><path d="M36 14v6h8" ${st} fill="none"/><path d="M12 15Q26 2 42 13L44 17Q28 12 11 19Z" fill="#7A4E22" ${st}/><circle cx="27" cy="11" r="2.4" fill="${C.gold}"/>
     <circle cx="23" cy="25" r="2" fill="${INK}"/><circle cx="33" cy="25" r="2" fill="${INK}"/><path d="M19 21l6 1M37 21l-6 1" ${st}/><path d="M20 32q4-4 8 0q4-4 8 0" stroke="${INK}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`);
 
+  // ---- Janata mode. Mahaul Mastana plays the dhol: mountain of curls, pink gamcha, gold kurta
+  S.mahaul = (p = 0) => svg(`${legs(p, C.teal, '#3B2A1A')}
+    <path d="M17 38Q30 33 43 38L47 65Q30 69 13 65Z" fill="${C.gold}" ${st}/><path d="M14 61Q30 65 46 61" stroke="${C.pink}" stroke-width="3" fill="none"/>
+    <path d="M18 39L40 56" stroke="${INK}" stroke-width="5"/><path d="M18 39L40 56" stroke="${C.teal}" stroke-width="2"/>
+    <g fill="${INK}"><circle cx="17" cy="16" r="7"/><circle cx="21" cy="7" r="7.500"/><circle cx="31" cy="4" r="7"/><circle cx="40" cy="8" r="7"/><circle cx="43" cy="17" r="6.500"/><circle cx="30" cy="11" r="10"/></g>
+    <ellipse cx="30" cy="23" rx="12" ry="12.5" fill="#A4673F" ${st}/><path d="M18 17Q30 11 42 17L42 21Q30 15 18 21Z" fill="${C.pink}" ${st}/><path d="M42 18l8-3l-2 6l5 3l-10-1" fill="${C.pink}" ${st}/>
+    <circle cx="26" cy="23.500" r="2" fill="${INK}"/><circle cx="36" cy="23.500" r="2" fill="${INK}"/><path d="M24 28Q31 36 38 28Z" fill="#fff" ${st}/>
+    <path d="M17 48L43 45V60L17 62Z" fill="${C.red}" ${st}/><path d="M21 49l3 12l3-12.500l3 12l3-12.500l3 12l3-12.500" stroke="${C.gold}" stroke-width="1.200" fill="none"/><path d="M30 46.500V61" stroke="${C.gold}" stroke-width="2.400"/><ellipse cx="16" cy="55" rx="4" ry="7.500" fill="${C.paper}" ${st}/><ellipse cx="44" cy="52.500" rx="4" ry="7.500" fill="${C.paper}" ${st}/>
+    <path d="M17 41L7 ${p % 2 ? 46 : 51}M43 41L54 ${p % 2 ? 50 : 44}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M17 41L7 ${p % 2 ? 46 : 51}M43 41L54 ${p % 2 ? 50 : 44}" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/><path d="M7 ${p % 2 ? 46 : 51}L13 ${p % 2 ? 54 : 59}M54 ${p % 2 ? 50 : 44}L47 ${p % 2 ? 56 : 50}" ${st}/>`);
+
+  // Mantri Malaidaar: a clay pot of cream for a head, and most of the cream is on him
+  S.mantri = (p = 0, hurt = 0) => svg(`<g transform="translate(20 20)">${legs(p, '#fff', '#3B2A1A', 84).replace(/76/g, '96').replace(/77/g, '97')}</g>
+    <path d="M22 62Q50 48 78 62L86 104Q50 114 14 104Z" fill="${C.paper}" ${st}/><path d="M50 60V108" ${st}/><path d="M30 58L66 108" stroke="${INK}" stroke-width="13"/><path d="M30 58L66 108" stroke="${C.purple}" stroke-width="8"/><circle cx="44" cy="74" r="2" fill="${INK}"/><circle cx="56" cy="74" r="2" fill="${INK}"/>
+    <path d="M22 66L6 88M78 66L94 88" stroke="${INK}" stroke-width="15" stroke-linecap="round"/><path d="M22 66L6 88M78 66L94 88" stroke="${C.paper}" stroke-width="10" stroke-linecap="round"/><circle cx="6" cy="90" r="6" fill="${C.gold}" ${st}/><circle cx="94" cy="90" r="6" fill="${C.gold}" ${st}/>
+    <path d="M26 20C8 28 12 60 50 60C88 60 92 28 74 20Z" fill="${hurt ? '#E88A6A' : '#B5532C'}" ${st}/><path d="M22 12H78L74 22H26Z" fill="#C96A3C" ${st}/>
+    <path d="M24 13C22 2 40 -1 48 5C56 -2 78 1 76 13C78 24 70 26 69 17C67 15 64 15 62 18C61 30 53 30 52 18C48 14 44 15 42 19C41 25 35 25 34 17C31 14 30 27 26 22Z" fill="#fff" ${st}/>
+    <path d="M28 31l14 4M72 31l-14 4" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${hurt ? `<path d="M31 37l7 6m0-6l-7 6M62 37l7 6m0-6l-7 6" ${st}/><path d="M80 30l-7 8l5 6l-6 8" ${st} fill="none"/>` : `<ellipse cx="36" cy="40" rx="4" ry="3" fill="${INK}"/><ellipse cx="64" cy="40" rx="4" ry="3" fill="${INK}"/>`}
+    <path d="M38 ${hurt ? 52 : 49}Q50 ${hurt ? 46 : 57} 63 ${hurt ? 52 : 47}" ${st} fill="none"/><path d="M43 47q7-4 14 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`, 100, 122);
+
+  // Chamcha Chintu: a spoon, hands always folded for the minister
+  S.chamcha = (p = 0) => svg(`${legs(p, '#5E5A6E', '#1B1440')}<path d="M18 44Q30 39 42 44L44 66Q30 69 16 66Z" fill="${C.pink}" ${st}/><path d="M18 47L29 54L27 46M42 47L31 54L33 46" fill="${C.pink}" ${st}/>
+    <path d="M30 40V46" stroke="${INK}" stroke-width="9"/><path d="M30 40V46" stroke="#C9CED6" stroke-width="5"/><ellipse cx="30" cy="22" rx="14" ry="19" fill="#C9CED6" ${st}/><ellipse cx="30" cy="22" rx="9.500" ry="14" fill="#E8ECF1"/><path d="M21 12q3-6 8-7" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="20" r="3.600" fill="#fff" ${st}/><circle cx="36" cy="20" r="3.600" fill="#fff" ${st}/><circle cx="26" cy="18.500" r="1.500" fill="${INK}"/><circle cx="37" cy="18.500" r="1.500" fill="${INK}"/><path d="M23 28Q30 36 37 28Z" fill="${C.red}" ${st}/>`);
+
   // Turns SVG into pictures the canvas can draw
   const cache = {};
   KK.img = (name, a = 0, b = 0) => { const k = name + a + '_' + b; if (!cache[k]) { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S[name](a, b)); cache[k] = i; } return cache[k]; };
   KK.allImages = () => Object.values(cache);
-  KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let p = 0; p < 4; p++) KK.img('hawaldar', p); KK.img('didi', 1); for (let i = 0; i < 5; i++) KK.img('janata', i); };
+  KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let p = 0; p < 4; p++) KK.img('hawaldar', p); KK.img('didi', 1); for (let p = 0; p < 4; p++) { KK.img('mahaul', p); KK.img('chamcha', p); KK.img('mantri', p, 0); KK.img('mantri', p, 1); } for (let i = 0; i < 5; i++) KK.img('janata', i); };
 })(typeof window !== 'undefined' ? window : globalThis);
