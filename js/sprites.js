@@ -81,5 +81,6 @@
   // Turns SVG into pictures the canvas can draw
   const cache = {};
   KK.img = (name, a = 0, b = 0) => { const k = name + a + '_' + b; if (!cache[k]) { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(S[name](a, b)); cache[k] = i; } return cache[k]; };
+  KK.allImages = () => Object.values(cache);
   KK.preload = () => { for (let p = 0; p < 4; p++) { KK.img('kumar', p); for (const b of [0, 1]) { KK.img('paltu', p, b); KK.img('seth', p, b); } KK.img('babu', p); } KK.img('breaking', 1, 0); KK.img('breaking', 1, 1); KK.img('selfie', 1); KK.img('kursi'); for (let p = 0; p < 4; p++) KK.img('hawaldar', p); KK.img('didi', 1); for (let i = 0; i < 5; i++) KK.img('janata', i); };
 })(typeof window !== 'undefined' ? window : globalThis);

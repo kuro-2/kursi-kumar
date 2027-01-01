@@ -36,7 +36,7 @@
   function reply(f) { if (!W || !W.ask || performance.now() - asked < 400) return; last = 0; acc = 0; show('game'); f(); }
   function theEnd() { KK.hush(); const r = W ? Math.round(W.trust) : 50; $('eScore').textContent = `Kumar ne ${totalVotes} vote khaye. Janata ka bharosa: ${r}%. ${r >= 80 ? 'Shayad ab sudhar gaya.' : r >= 45 ? 'Nazar rakhna is par.' : 'Agli baar soch ke vote dena.'}`; show('end'); A.music(0); }
 
-  function play(i, fresh) { index = i; if (fresh) { carry = {}; totalVotes = 0; } carry.riddle = Math.floor(Math.random() * 2); W = KK.createWorld(i, carry, on); release(); acc = 0; A.start(); A.music(KK.LEVELS[i].music); show('game'); size(); KK.react('start', true); }
+  function play(i, fresh) { index = i; if (fresh) { carry = {}; totalVotes = 0; } carry.riddle = Math.floor(Math.random() * 2); W = KK.createWorld(i, carry, on); release(); acc = 0; A.start(); A.music(KK.LEVELS[i].music); show('game'); size(); KK.warm(cv, W, view); last = 0; KK.react('start', true); }
   const pause = () => { if (app.dataset.screen === 'game' && W && !W.over) { KK.hush(); A.pause(true); show('pause'); } }, resume = () => { A.pause(false); last = 0; show('game'); };
 
   // ---- story

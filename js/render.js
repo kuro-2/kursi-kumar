@@ -6,7 +6,8 @@
   const text = (c, s, x, y, size, fill, max) => { c.font = `${size}px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fill; c.fillText(s, x, y, max); };
   // SVG pictures are slow to draw on phones, so each is turned into pixels once and reused
   const layer = (w, h) => { const k = document.createElement('canvas'); k.width = Math.ceil(w); k.height = Math.ceil(h); return k; }, ras = new WeakMap(); let big = 1;
-  const pic = (c, src, x, y, w, h, flip) => { if (!src.complete || !src.naturalWidth) return; let im = ras.get(src); if (!im || im.big < big) { im = layer(src.naturalWidth * big, src.naturalHeight * big); im.big = big; im.getContext('2d').drawImage(src, 0, 0, im.width, im.height); ras.set(src, im); } c.save(); if (flip) { c.translate(x + w, y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); } else c.drawImage(im, x, y, w, h); c.restore(); };
+  const pixels = (src) => { if (!src.complete || !src.naturalWidth) return null; let im = ras.get(src); if (!im || im.big < big) { im = layer(src.naturalWidth * big, src.naturalHeight * big); im.big = big; im.getContext('2d').drawImage(src, 0, 0, im.width, im.height); ras.set(src, im); } return im; };
+  const pic = (c, src, x, y, w, h, flip) => { const im = pixels(src); if (!im) return; c.save(); if (flip) { c.translate(x + w, y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); } else c.drawImage(im, x, y, w, h); c.restore(); };
   const h = (n) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
 
   function sky(c, L, vw) {
@@ -16,11 +17,22 @@
   }
   // Sky and buildings are painted once per level and screen size, then only moved
   let art = { key: '' };
+  function ready(L, vw, s) {
+    const key = [L.id, vw, s, document.fonts ? document.fonts.check('20px Bungee') : 1].join(); if (art.key !== key) { const k = layer(vw * s, VH * s), g = k.getContext('2d'); g.scale(s, s); sky(g, L, vw); art = { key, sky: k, tiles: new Map() }; } scale = s;
+  }
+  const tile = (L, far, i, q) => { const id = i + (far ? 'f' : 'n'); let m = art.tiles.get(id); if (!m) { m = layer(270 * q, 310 * q); const g = m.getContext('2d'); g.scale(q, q); g.translate(45, -35); building(g, L, far, i); art.tiles.set(id, m); } return m; };
+  // Small things that look the same each time are painted once at screen size and then stamped
+  let scale = 1; const stamp = (c, key, x, y, w, h, paint, pad = 6) => { let m = art.tiles.get(key); const W = w + pad * 2, H = h + pad * 2; if (!m) { m = layer(W * scale, H * scale); const g = m.getContext('2d'); g.scale(scale, scale); g.translate(pad, pad); paint(g); art.tiles.set(key, m); } c.drawImage(m, x - pad, y - pad, m.width / scale, m.height / scale); };
+  // Called when a level starts: prepares everything it will show, so nothing has to be made in the middle of a run
+  KK.warm = function (cv, W, { edge = 0, tall = VH } = {}) {
+    const c = cv.getContext('2d', { alpha: false }), s = cv.height / tall, vw = cv.width / s, L = W.L, q = Math.min(2, s); big = s > 2.2 ? 2 : 1; ready(L, vw, s); c.setTransform(1, 0, 0, 1, 0, 0);
+    for (const [k, far, gap] of [[0.25, 1, 190], [0.5, 0, 250]]) for (let i = Math.floor((-edge * k) / gap) - 1, end = ((L.w * T - vw + edge) * k + vw) / gap + 2; i <= end; i++) c.drawImage(tile(L, far, i, q), 0, 0, 2, 2);
+    for (const im of KK.allImages()) { const p = pixels(im); if (p) c.drawImage(p, 0, 0, 2, 2); }
+  };
   function back(c, L, cam, vw, s) {
-    const key = [L.id, vw, s, document.fonts ? document.fonts.check('20px Bungee') : 1].join(); if (art.key !== key) { const k = layer(vw * s, VH * s), g = k.getContext('2d'); g.scale(s, s); sky(g, L, vw); art = { key, sky: k, tiles: new Map() }; }
-    c.drawImage(art.sky, 0, 0, art.sky.width / s, art.sky.height / s); const q = Math.min(2, s);
+    ready(L, vw, s); c.drawImage(art.sky, 0, 0, art.sky.width / s, art.sky.height / s); const q = Math.min(2, s);
     for (const [k, far] of [[0.25, 1], [0.5, 0]]) { const gap = far ? 190 : 250, off = cam * k, first = Math.floor(off / gap) - 1;
-      for (let i = first; i < first + vw / gap + 3; i++) { const id = i + (far ? 'f' : 'n'); let m = art.tiles.get(id); if (!m) { m = layer(270 * q, 310 * q); const g = m.getContext('2d'); g.scale(q, q); g.translate(45, -35); building(g, L, far, i); art.tiles.set(id, m); } c.globalAlpha = far ? 0.45 : 0.9; c.drawImage(m, i * gap - off - 45, 35, 270, 310); }
+      for (let i = first; i < first + vw / gap + 3; i++) { const m = tile(L, far, i, q); c.globalAlpha = far ? 0.45 : 0.9; c.drawImage(m, i * gap - off - 45, 35, 270, 310); }
     } c.globalAlpha = 1;
     c.fillStyle = L.ground; c.globalAlpha = 0.35; c.fillRect(0, 338, vw, 70); c.globalAlpha = 1;
   }
@@ -29,12 +41,14 @@
         else if (L.scene === 'news') { const hh = (far ? 150 : 110) + r * 120; box(c, x, 330 - hh, 120, hh + 10, far ? '#241A66' : '#4A3BB0', 2, far ? 0 : 3); if (!far) { box(c, x + 12, 342 - hh, 96, 44, C.red, 4); text(c, 'BREAKING', x + 60, 356 - hh, 13, '#fff', 88); text(c, ['KUCH BHI', 'SHOR HAI', 'PHIR SE'][Math.abs(i) % 3], x + 60, 373 - hh, 11, C.gold, 88); for (let q = 0; q < 6; q++) { c.fillStyle = h(i * 9 + q) > 0.4 ? C.gold : '#241A66'; c.fillRect(x + 16 + (q % 3) * 32, 400 - hh + (q > 2 ? 26 : 0), 20, 16); } c.fillStyle = INK; c.fillRect(x + 57, 300 - hh, 5, 30); } }
         else { const hh = (far ? 170 : 130) + r * 130; box(c, x, 330 - hh, 110, hh + 10, far ? '#0A5C66' : '#D99A1E', 2, far ? 0 : 3); if (!far) { for (let q = 0; q < 4; q++) { c.fillStyle = '#8A5A08'; c.fillRect(x + 14 + q * 23, 380 - hh, 11, hh - 60); } box(c, x + 6, 340 - hh, 98, 26, INK, 3, 0); text(c, 'SETH & CO.', x + 55, 354 - hh, 12, C.gold, 90); } }
   }
-  function ground(c, s, L, a, b) { c.fillStyle = L.ground; c.fillRect(s.x, s.y, s.w, 90); c.fillStyle = L.top; c.fillRect(s.x, s.y, s.w, 15); c.fillStyle = C.pink; for (let x = s.x + Math.max(0, Math.floor((a - s.x) / 40) * 40); x < Math.min(b, s.x + s.w); x += 20) { c.beginPath(); c.moveTo(x, s.y + 15); c.lineTo(x + 10, s.y + 27); c.lineTo(x + 20, s.y + 15); c.fill(); c.fillStyle = c.fillStyle === '#f0347f' ? C.teal : C.pink; } c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(s.x, s.y, s.w, 100); c.beginPath(); c.moveTo(s.x, s.y + 15); c.lineTo(s.x + s.w, s.y + 15); c.stroke(); }
-  function vote(c, x, y, t, s = 1) { c.save(); c.translate(x + 11, y + 13 + (calm ? 0 : Math.sin(t * 4 + x) * 2.5)); c.scale(s, s); c.rotate(-0.12); box(c, -10, -13, 20, 26, '#fff', 3, 2.6); c.strokeStyle = C.purple; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-5, 0); c.lineTo(-1, 5); c.lineTo(6, -6); c.stroke(); c.restore(); }
+  function ground(c, s, L, a, b) { c.fillStyle = L.ground; c.fillRect(s.x, s.y, s.w, 90); c.fillStyle = L.top; c.fillRect(s.x, s.y, s.w, 15); c.save(); c.beginPath(); c.rect(s.x, s.y, s.w, 40); c.clip(); for (let x = s.x + Math.max(0, Math.floor((a - s.x) / 200) * 200); x < Math.min(b, s.x + s.w); x += 200) stamp(c, 'flags', x, s.y + 15, 200, 12, (g) => { for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? C.teal : C.pink; g.beginPath(); g.moveTo(i * 20, 0); g.lineTo(i * 20 + 10, 12); g.lineTo(i * 20 + 20, 0); g.fill(); } }, 0); c.restore(); c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(s.x, s.y, s.w, 100); c.beginPath(); c.moveTo(s.x, s.y + 15); c.lineTo(s.x + s.w, s.y + 15); c.stroke(); }
+  function vote(c, x, y, t) { stamp(c, 'vote', x, y + (calm ? 0 : Math.sin(t * 4 + x) * 2.5), 22, 26, voteArt); }
+  function voteArt(c) { c.save(); c.translate(11, 13); c.rotate(-0.12); box(c, -10, -13, 20, 26, '#fff', 3, 2.6); c.strokeStyle = C.purple; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-5, 0); c.lineTo(-1, 5); c.lineTo(6, -6); c.stroke(); c.restore(); }
   function bag(c, x, y) { c.beginPath(); c.moveTo(x + 9, y + 9); c.bezierCurveTo(x - 7, y + 20, x - 2, y + 35, x + 16, y + 34); c.bezierCurveTo(x + 34, y + 35, x + 39, y + 20, x + 23, y + 9); c.lineTo(x + 28, y); c.lineTo(x + 4, y); c.closePath(); c.fillStyle = C.red; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); box(c, x + 7, y + 7, 18, 5, C.gold, 2, 2); text(c, '₹', x + 16, y + 23, 15, C.gold); }
   function whistle(c, x, y) { box(c, x + 12, y + 3, 20, 10, '#C9CED6', 3, 2.6); c.beginPath(); c.arc(x + 12, y + 15, 11, 0, 7); c.fillStyle = '#C9CED6'; c.fill(); c.stroke(); c.beginPath(); c.arc(x + 12, y + 15, 4, 0, 7); c.fillStyle = C.red; c.fill(); c.stroke(); }
   const SIGNS = ['ISTIFA DO', 'JAWAB DO', 'HISAAB DO', 'SACH BOLO', 'AB BAS'];
-  const sign = (c, s, x, y, fill, ink = INK) => { box(c, x - 2, y, 4, 46, '#D9A04A', 1, 2); box(c, x - 33, y - 22, 66, 26, fill, 4); text(c, s, x, y - 8, 10.5, ink, 58); };
+  const sign = (c, s, x, y, fill, ink = INK) => stamp(c, 'sign' + s + fill, x - 33, y - 22, 66, 68, (g) => signArt(g, s, 33, 22, fill, ink));
+  const signArt = (c, s, x, y, fill, ink) => { box(c, x - 2, y, 4, 46, '#D9A04A', 1, 2); box(c, x - 33, y - 22, 66, 26, fill, 4); text(c, s, x, y - 8, 10.5, ink, 58); };
   // The crowd stands in the road, cheers after a right answer, or is chased off by the police
   function protest(c, q, t) {
     const hop = (i) => (calm ? 0 : Math.abs(Math.sin(t * 5 + i * 1.3)) * 7), ok = q.state === 'solved', run = q.state === 'charge' ? Math.max(0, q.age - 1.3) : 0;
@@ -53,11 +67,11 @@
     const c = cv.getContext('2d', { alpha: false }), s = cv.height / tall, vw = cv.width / s, L = W.L, P = W.p; let cam = Math.max(-edge, Math.min(L.w * T - vw + edge, P.x - vw * 0.38)); if (L.w * T < vw) cam = 0;
     W.cam = W.cam == null ? cam : W.cam + (cam - W.cam) * (1 - Math.exp(-12 * dt)); cam = Math.round(W.cam * s) / s; big = s > 2.2 ? 2 : 1;
     c.setTransform(s, 0, 0, s, 0, -top * s); back(c, L, cam, vw, s); const sh = W.shake > 0 && !calm ? Math.sin(t * 90) * 4 * W.shake * 3 : 0; c.translate(-cam, sh); const on = (o, m = 80) => o.x + o.w > cam - m && o.x < cam + vw + m;
-    for (const k of W.locks) if (on(k)) lock(c, k, t);
+    for (const k of W.locks) if (on(k)) stamp(c, 'lock' + k.label + k.open, k.x, 210, 60, 110, (g) => { g.translate(0, -210); lock(g, { x: 0, label: k.label, open: k.open }); }, 22);
     if (!L.boss) { const e = W.exit, open = W.freed === W.locks.length; if (on(e)) { box(c, e.x - 4, e.y, 12, 120, C.purple, 2); box(c, e.x + 62, e.y, 12, 120, C.purple, 2); box(c, e.x - 16, e.y - 26, 102, 34, open ? C.teal : C.red, 6); text(c, open ? 'AAGE' : 'BAND HAI', e.x + 35, e.y - 8, open ? 19 : 14, '#fff'); if (!open) for (let i = 0; i < 4; i++) box(c, e.x + 14 + i * 13, e.y + 20, 6, 100, '#5E5A6E', 2, 2); } }
-    for (const o of W.solids) { if (!on(o)) continue; if (o.kind === 'ground') { const a = o.x === 0 ? -600 : o.x, b = o.x + o.w + (o.x + o.w === L.w * T ? 600 : 0); ground(c, { x: a, y: o.y, w: b - a }, L, cam - 20, cam + vw + 20); } else if (o.kind === 'crate') for (let y = o.y; y < o.y + o.h; y += T) { box(c, o.x, y, T, T, '#D9A04A', 4); c.beginPath(); c.moveTo(o.x + 7, y + 7); c.lineTo(o.x + 33, y + 33); c.moveTo(o.x + 33, y + 7); c.lineTo(o.x + 7, y + 33); c.lineWidth = 3; c.stroke(); } else { const y = o.y - (o.bump > 0 ? 7 : 0); box(c, o.x, y, T, T, o.left ? C.purple : '#8B8798', 5); box(c, o.x + 10, y + 7, 20, 5, INK, 2, 0); text(c, 'MAT', o.x + 20, y + 22, 11, '#fff'); text(c, 'PETI', o.x + 20, y + 32, 10, C.gold); } }
-    for (const p of W.plats) if (on(p)) { box(c, p.x, p.y, p.w, 15, C.gold, 5); for (let x = p.x + 10; x < p.x + p.w - 6; x += 20) { c.fillStyle = C.pink; c.beginPath(); c.arc(x, p.y + 7.5, 3.6, 0, 7); c.fill(); } }
-    for (const i of W.items) if (on(i)) i.t === 'vote' ? vote(c, i.x, i.y, t) : i.t === 'whistle' ? whistle(c, i.x, i.y) : bag(c, i.x, i.y);
+    for (const o of W.solids) { if (!on(o)) continue; if (o.kind === 'ground') { const a = o.x === 0 ? -600 : o.x, b = o.x + o.w + (o.x + o.w === L.w * T ? 600 : 0); ground(c, { x: a, y: o.y, w: b - a }, L, cam - 20, cam + vw + 20); } else if (o.kind === 'crate') for (let y = o.y; y < o.y + o.h; y += T) stamp(c, 'crate', o.x, y, T, T, (g) => { box(g, 0, 0, T, T, '#D9A04A', 4); g.beginPath(); g.moveTo(7, 7); g.lineTo(33, 33); g.moveTo(33, 7); g.lineTo(7, 33); g.lineWidth = 3; g.stroke(); }); else { const y = o.y - (o.bump > 0 ? 7 : 0); stamp(c, 'peti' + !!o.left, o.x, y, T, T, (g) => { box(g, 0, 0, T, T, o.left ? C.purple : '#8B8798', 5); box(g, 10, 7, 20, 5, INK, 2, 0); text(g, 'MAT', 20, 22, 11, '#fff'); text(g, 'PETI', 20, 32, 10, C.gold); }); } }
+    for (const p of W.plats) if (on(p)) stamp(c, 'plat' + p.w, p.x, p.y, p.w, 15, (g) => { box(g, 0, 0, p.w, 15, C.gold, 5); for (let x = 10; x < p.w - 6; x += 20) { g.fillStyle = C.pink; g.beginPath(); g.arc(x, 7.5, 3.6, 0, 7); g.fill(); } });
+    for (const i of W.items) if (on(i)) i.t === 'vote' ? vote(c, i.x, i.y, t) : stamp(c, i.t, i.x, i.y, 34, 36, (g) => (i.t === 'whistle' ? whistle : bag)(g, 0, 0), 10);
     if (W.protest && on(W.protest, 500)) protest(c, W.protest, t);
     if (W.chair) pic(c, KK.img('kursi'), W.chair.x, W.chair.y, 60, 82);
     for (const e of W.enemies) { if (!on(e)) continue; const walk = Math.floor(t * 7) % 4, im = e.t === 'paltu' ? KK.img('paltu', walk, e.alt) : e.t === 'babu' ? KK.img('babu', Math.floor(t * 4) % 4) : e.t === 'breaking' ? KK.img('breaking', 1, e.mad > 0 ? 1 : 0) : KK.img('selfie', 1); const sq = e.dead ? 0.35 : 1, w = e.w + 20, hh = (e.h + 12) * sq; pic(c, im, e.x - 10, 320 - hh + 1, w, hh, e.t === 'selfie' ? e.dir > 0 : e.dir < 0); }
